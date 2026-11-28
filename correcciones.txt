@@ -1,0 +1,10 @@
+SOLICITUD DE REEVALUACION - RPG HÁBITOS
+
+Daniela María Fernández Lizardo - A01716076
+Fundamentos de programacion - TC1038.605
+28 de noviembre de 2026
+
+Hola, solicito la reevaluación de Avance 7 - Guardar los datos (matrices) (Actual: 0, Solicito: 1).
+El Avance 7 se entregó en tiempo y forma: en Canvas quedó entregado el 25 de oct de 2026 23:34 (antes del cierre a las 23:59), y el commit se realizó a la a misma hora.
+
+Gracias por la revision.
