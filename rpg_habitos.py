@@ -19,7 +19,7 @@ semana = []
 
 dias = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
 
-#Usa una lista para almacenar las opciones del menú
+# Usa una lista para almacenar las opciones del menú
 opciones_menu = [
     "Agregar tarea completada",
     "Ver estado del personaje",
@@ -32,7 +32,7 @@ opciones_menu = [
 ]
 
 
-#Dibuja una barra de 10 casillas que representa el HP del personaje.
+# Dibuja una barra de 10 casillas que representa el HP del personaje.
 def mostrar_barra_hp(hp_actual):
     llenas = hp_actual // 10
     for i in range(llenas):
@@ -50,13 +50,13 @@ def mostrar_estado():
     mostrar_barra_hp(hp)
 
 
-#Muestra el menú del juego
+# Muestra el menú del juego
 def mostrar_menu():
     for indice, opcion in enumerate(opciones_menu, start=1):
         print(f"{indice}. {opcion}")
 
 
-#Verifica si la opción del menú elegida es valida
+# Verifica si la opción del menú elegida es valida
 def validar_opcion(opcion_texto):
     try:
         numero = int(opcion_texto)
@@ -78,7 +78,7 @@ def pedir_numero(mensaje, maximo):
     return None
 
 
-#Muestra las tareas del historial numeradas, empezando en 1.
+# Muestra las tareas del historial numeradas, empezando en 1.
 def mostrar_historial():
     for numero, elemento in enumerate(historial_tareas, start=1):
         print(f"{numero}. {elemento}")
@@ -96,7 +96,7 @@ def mostrar_semana(matriz):
         print()
 
 
-#Suma la cantidad de XP recibida y revisa si el personaje sube de nivel.
+# Suma la cantidad de XP recibida y revisa si el personaje sube de nivel.
 def sumar_xp(cantidad):
     global xp, nivel, hp
     xp = xp + cantidad
@@ -117,10 +117,12 @@ def pedir_nombre():
 
 
 def pedir_habitos():
-    cantidad = pedir_numero("¿Cuántos hábitos de la semana quieres agregar? (1 a 5): ", 5)
+    cantidad = pedir_numero(
+        "¿Cuántos hábitos de la semana quieres agregar? (1 a 5): ", 5)
     while cantidad is None:
         print("Escribe un número entre 1 y 5.")
-        cantidad = pedir_numero("¿Cuántos hábitos quieres agregar? (1 a 5): ", 5)
+        cantidad = pedir_numero(
+            "¿Cuántos hábitos quieres agregar? (1 a 5): ", 5)
     lista = []
     for i in range(cantidad):
         nuevo_habito = input(f"Escribe el hábito {i + 1}: ").strip()
@@ -174,18 +176,21 @@ def borrar_progreso():
         os.remove(ARCHIVO)
 
 
-#Muestra el estado actual del jugador
+# Ejecuta el juego: carga o crea el progreso y repite el menú hasta Salir
 def main():
     global hp, nombre_jugador, semana, habitos
     if cargar_progreso():
-        print(f"¡Bienvenid@ de nuevo, {nombre_jugador.capitalize()}!")
+        print("¡Bienvenid@ de nuevo, "
+              f"{nombre_jugador.capitalize()}!")
     else:
         nombre_jugador = pedir_nombre()
-        print(f"¡Bienvenid@ a tu tracker de hábitos, {nombre_jugador.capitalize()}!")
+        print("¡Bienvenid@ a tu tracker de hábitos, "
+              f"{nombre_jugador.capitalize()}!")
         habitos = pedir_habitos()
         semana = [[0] * len(dias) for _ in range(len(habitos))]
 
-    # Muestra el estado inicial y repite el menú hasta que el usuario elija Salir
+    # Muestra el estado inicial y repite el menú hasta
+    # que el usuario elija Salir
     mostrar_estado()
     opcion = 0
     while opcion != 8:
@@ -240,7 +245,9 @@ def main():
                 print("Aún no has completado ninguna tarea.")
             else:
                 mostrar_historial()
-                numero_texto = input("¿Qué tarea quieres eliminar? (escribe el número): ")
+                numero_texto = input(
+                    "¿Qué tarea quieres eliminar? "
+                    "(escribe el número): ")
                 try:
                     posicion = int(numero_texto)
                 except ValueError:
