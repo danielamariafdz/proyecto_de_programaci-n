@@ -54,5 +54,12 @@ python3 rpg_habitos.py
 
 Avances: https://github.com/danielamariafdz/proyecto_de_programaci-n/blob/main/rpg_habitos.py
 
+## Referencias
+json: módulo de la librería estándar para guardar y leer datos en formato JSON. Se usa json.dump(datos, archivo) para guardar el diccionario de progreso y json.load(archivo) para recuperarlo. Documentación: https://docs.python.org/es/3/library/json.html
+open: función para abrir archivos. Se usa con with open(...) y encoding="utf-8", en modo escritura ("w") al guardar y en modo lectura ("r") al cargar, de modo que el archivo se cierra solo. Documentación: https://docs.python.org/es/3/library/functions.html#open
+os.path.exists: función del módulo os que devuelve True si una ruta existe. Se usa en borrar_progreso() para comprobar que progreso.json existe antes de borrarlo. Documentación: https://docs.python.org/es/3/library/os.path.html#os.path.exists
+os.remove: función del módulo os que borra un archivo. Se usa en borrar_progreso() cuando el jugador pierde. Documentación: https://docs.python.org/es/3/library/os.html#os.remove
+try / except: se usan en cargar_progreso() para que el programa no se caiga si el archivo no existe o está dañado. Documentación: https://docs.python.org/es/3/tutorial/errors.html#handling-exceptions
+
 
 
